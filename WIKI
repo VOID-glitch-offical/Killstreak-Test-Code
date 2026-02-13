@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Redeem Codes - Roblox Game</title>
+    <style>
+        :root {
+            --primary: #00ff88;
+            --slaps: #ffcc00;
+            --gems: #00d9ff;
+            --bg: #121212;
+            --card: #1e1e1e;
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1e1e1e, #2c3e50);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+        h1 { color: var(--primary); margin: 0; text-transform: uppercase; letter-spacing: 3px; }
+        
+        .tutorial {
+            background: #252525;
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #222;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th { background: #333; color: var(--primary); padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #333; }
+        tr:hover { background: #282828; }
+
+        .code-cell { font-family: monospace; font-weight: bold; font-size: 1.1em; color: #fff; background: #000; padding: 4px 8px; border-radius: 4px; border: 1px solid #444; }
+        .slaps { color: var(--slaps); font-weight: bold; }
+        .gems { color: var(--gems); font-weight: bold; }
+        .new { background: #ff4444; color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.8em; margin-left: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ROBLOX GAME WIKI</h1>
+        <p>Danh sách mã quà tặng chính thức (Cập nhật 2026)</p>
+    </header>
+
+    <div class="tutorial">
+        <h3>📖 Cách nhập Code:</h3>
+        <p>Để nhận thưởng, bạn chỉ cần <strong>Bấm nút Redeem Code hoặc Code</strong> trong giao diện chính của game, sau đó nhập mã vào ô trống và xác nhận.</p>
+    </div>
+
+    <input type="text" id="searchInput" class="search-box" placeholder="Tìm kiếm code nhanh..." onkeyup="filterTable()">
+
+    <table id="codeTable">
+        <thead>
+            <tr>
+                <th>Mã Code</th>
+                <th>Phần Thưởng</th>
+                <th>Loại</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+</div>
+
+<script>
+    const codes = [
+        {c: "VALENTINE2026", r: "21,400 Slaps", t: "Sự kiện"},
+        {c: "GEMGIFT", r: "100 Gems", t: "Thường"},
+        {c: "minhkhoi5011", r: "5,011 Gems", t: "Đặc biệt"},
+        {c: "Pro_Element3", r: "3,000,000 Slaps", t: "Cực khủng"},
+        {c: "UPDATEDELAYED", r: "6,700 Gems", t: "Đền bù"},
+        {c: "Beginner", r: "75 Gems", t: "Tân thủ"},
+        {c: "Yin-Yang", r: "101,010 Gems", t: "Thần thoại"},
+        {c: "WELCOME", r: "50 Gems", t: "Tân thủ"},
+        {c: "FREESLAPS", r: "500 Slaps", t: "Tân thủ"},
+        {c: "EASYGEMS", r: "25 Gems", t: "Tân thủ"},
+        {c: "NEWPLAYER", r: "1,000 Slaps", t: "Tân thủ"},
+        {c: "ROBLOX", r: "10 Gems", t: "Tân thủ"},
+        {c: "RELEASE", r: "500 Gems", t: "Cập nhật"},
+        {c: "UPDATE1", r: "5,000 Slaps", t: "Cập nhật"},
+        {c: "BIG_UPDATE", r: "1,000 Gems", t: "Cập nhật"},
+        {c: "FIX_BUGS", r: "2,500 Slaps", t: "Cập nhật"},
+        {c: "SHUTDOWN", r: "150 Gems", t: "Cập nhật"},
+        {c: "PART2", r: "8,000 Slaps", t: "Cập nhật"},
+        {c: "NEW_MAP", r: "200 Gems", t: "Cập nhật"},
+        {c: "WIKI_LORE", r: "300 Gems", t: "Cộng đồng"},
+        {c: "DISCORD_JOIN", r: "2,000 Slaps", t: "Cộng đồng"},
+        {c: "SUB2MINHKHOI", r: "500 Gems", t: "Cộng đồng"},
+        {c: "GROUP_MEMBER", r: "1,000 Slaps", t: "Cộng đồng"},
+        {c: "FAN_ART", r: "250 Gems", t: "Cộng đồng"},
+        {c: "HIDDEN_CODE", r: "7,777 Slaps", t: "Bí mật"},
+        {c: "VOID", r: "666 Gems", t: "Bí mật"},
+        {c: "MYTHICAL", r: "99,999 Slaps", t: "Bí mật"},
+        {c: "ILLUMINATI", r: "333 Gems", t: "Bí mật"},
+        {c: "EGG_HUNT", r: "1,234 Slaps", t: "Bí mật"},
+        {c: "RAINBOW", r: "888 Gems", t: "Bí mật"},
+        {c: "SUMMER2026", r: "15,000 Slaps", t: "Mùa"},
+        {c: "WINTER_GIFT", r: "1,200 Gems", t: "Mùa"},
+        {c: "HALLOWEEN_SPOOKY", r: "3,110 Slaps", t: "Mùa"},
+        {c: "XMAS2025", r: "2,025 Gems", t: "Mùa"},
+        {c: "LUCKY_CHARM", r: "777 Slaps", t: "Mùa"},
+        {c: "MEGA_GEMS", r: "50,000 Gems", t: "Khủng"},
+        {c: "ULTIMATE_SLAP", r: "1,000,000 Slaps", t: "Khủng"},
+        {c: "GOD_MODE", r: "9,999 Gems", t: "Khủng"},
+        {c: "RICH_GUY", r: "25,000 Gems", t: "Khủng"},
+        {c: "OP_CODE", r: "555,555 Slaps", t: "Khủng"},
+        {c: "SORRY", r: "1,000 Gems", t: "Linh tinh"},
+        {c: "THANKYOU", r: "10,000 Slaps", t: "Linh tinh"},
+        {c: "BOOST", r: "150 Gems", t: "Linh tinh"},
+        {c: "GIMME_MORE", r: "3,000 Slaps", t: "Linh tinh"},
+        {c: "TEST_CODE", r: "1 Gem", t: "Linh tinh"},
+        {c: "REDEEM_ME", r: "500 Slaps", t: "Linh tinh"},
+        {c: "POWER_UP", r: "400 Gems", t: "Linh tinh"},
+        {c: "DAILY_SLAP", r: "2,000 Slaps", t: "Linh tinh"},
+        {c: "CHAMPION", r: "700 Gems", t: "Linh tinh"},
+        {c: "LEGENDARY", r: "150,000 Slaps", t: "Linh tinh"},
+        {c: "DREAM", r: "1,111 Gems", t: "Linh tinh"},
+        {c: "BYE2025", r: "20,250 Slaps", t: "Linh tinh"}
+    ];
+
+    const body = document.getElementById('tableBody');
+    codes.forEach(code => {
+        const rewardClass = code.r.includes("Slaps") ? "slaps" : "gems";
+        body.innerHTML += `
+            <tr>
+                <td><span class="code-cell">${code.c}</span></td>
+                <td><span class="${rewardClass}">${code.r}</span></td>
+                <td>${code.t}</td>
+            </tr>
+        `;
+    });
+
+    function filterTable() {
+        let input = document.getElementById("searchInput").value.toUpperCase();
+        let rows = document.getElementById("tableBody").getElementsByTagName("tr");
+        for (let i = 0; i < rows.length; i++) {
+            let text = rows[i].innerText.toUpperCase();
+            rows[i].style.display = text.indexOf(input) > -1 ? "" : "none";
+        }
+    }
+</script>
+
+</body>
+</html>
